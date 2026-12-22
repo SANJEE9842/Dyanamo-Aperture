@@ -1399,6 +1399,10 @@
     game.keys[e.code] = false;
   });
 
+  window.addEventListener('blur', () => {
+    game.keys = {};
+  });
+
   document.getElementById('btnIrisClose').addEventListener('click', () => adjustAperture(-0.06));
   document.getElementById('btnIrisOpen').addEventListener('click', () => adjustAperture(0.06));
   document.getElementById('btnCapture').addEventListener('click', attemptShutterCapture);
