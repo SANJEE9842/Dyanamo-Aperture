@@ -504,10 +504,14 @@
   // =========================================================================
   // 7. IRIS OPTICS, SHUTTER CAPTURE & RAINBOW BRIDGE PAIRING
   // =========================================================================
+  function clamp(value, minimum, maximum) {
+    return Math.max(minimum, Math.min(maximum, value));
+  }
+
   function adjustAperture(delta) {
     if (game.mode !== 'PLAYING') return;
     const prev = game.aperture;
-    game.aperture = Math.max(0.08, Math.min(0.95, game.aperture + delta));
+    game.aperture = clamp(game.aperture + delta, 0.08, 0.95);
     if (Math.abs(game.aperture - prev) > 0.005) {
       sfx.playIrisTick(game.aperture);
     }
