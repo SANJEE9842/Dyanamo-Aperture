@@ -25,3 +25,7 @@ Then visit `http://localhost:8000`.
 On touch devices, drag around the arena and tap controls to play. Mouse movement aims the reticle, and mouse wheel input adjusts the iris.
 
 Progress is stored locally in the browser and is not synced across devices.
+
+## Troubleshooting
+
+If controls or progress appear stale, hard-refresh the page and verify that the browser permits local storage. A private or restricted browsing mode may prevent saves.
