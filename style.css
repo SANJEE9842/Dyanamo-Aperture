@@ -62,6 +62,12 @@ html, body {
   transform: scale(0.92) rotate(1deg);
 }
 
+button,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* ================= HUD ================= */
 .hud {
   position: absolute;
