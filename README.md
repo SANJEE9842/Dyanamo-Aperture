@@ -2,6 +2,16 @@
 
 An HTML5 Canvas arcade game with a neon hydro-turbine theme. Open `index.html` in a browser or serve the project directory with a local static server.
 
+## Running locally
+
+For the most consistent browser experience, serve the project directory:
+
+```text
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
 ## Controls
 
 - **Mouse / touch:** capture a charge block
