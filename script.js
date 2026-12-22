@@ -299,10 +299,25 @@
     bestScores: {}
   };
 
+  function normalizeSave(rawSave) {
+    if (!rawSave || typeof rawSave !== 'object') return {};
+
+    return {
+      operator: typeof rawSave.operator === 'string' ? rawSave.operator.slice(0, 18) : '',
+      division: typeof rawSave.division === 'string' ? rawSave.division : 'NEON BUBBLE DAM',
+      unlockedPhase: Number.isInteger(rawSave.unlockedPhase)
+        ? Math.max(1, Math.min(PHASES.length, rawSave.unlockedPhase))
+        : 1,
+      stars: rawSave.stars && typeof rawSave.stars === 'object' ? rawSave.stars : {},
+      bestScores:
+        rawSave.bestScores && typeof rawSave.bestScores === 'object' ? rawSave.bestScores : {}
+    };
+  }
+
   function loadSave() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) saveState = { ...saveState, ...JSON.parse(raw) };
+      if (raw) saveState = { ...saveState, ...normalizeSave(JSON.parse(raw)) };
     } catch (e) {
       console.warn(e);
     }
