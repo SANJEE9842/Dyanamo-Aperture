@@ -532,6 +532,13 @@ html, body {
   box-shadow: 0 6px 0 var(--ink-dark);
 }
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
 .how-to-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
