@@ -397,13 +397,16 @@
   };
 
   function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = Math.max(1, window.innerWidth);
+    height = Math.max(1, window.innerHeight);
     canvas.width = width;
     canvas.height = height;
     if (game.reticle.x === 0 && game.reticle.y === 0) {
       game.reticle.x = width * 0.5;
       game.reticle.y = height * 0.5;
+    } else {
+      game.reticle.x = Math.max(0, Math.min(width, game.reticle.x));
+      game.reticle.y = Math.max(0, Math.min(height, game.reticle.y));
     }
   }
   window.addEventListener('resize', resizeCanvas);
