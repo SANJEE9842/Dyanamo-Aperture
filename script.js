@@ -1429,6 +1429,10 @@
   // 14. MAIN ANIMATION LOOP & BOOT
   // =========================================================================
   let lastTimestamp = performance.now();
+  document.addEventListener('visibilitychange', () => {
+    lastTimestamp = performance.now();
+  });
+
   function loop(now) {
     const dt = Math.min(0.05, (now - lastTimestamp) / 1000);
     lastTimestamp = now;
