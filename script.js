@@ -1385,7 +1385,7 @@
 
   window.addEventListener('keydown', (e) => {
     game.keys[e.code] = true;
-    if (game.mode === 'PLAYING') {
+    if (game.mode === 'PLAYING' && !e.repeat) {
       if (e.code === 'Space') {
         e.preventDefault();
         attemptShutterCapture();
