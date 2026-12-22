@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DYNAMO APERTURE [G1255] — Hydroelectric Iris-Focus Arcade</title>
+  <title>DYNAMO APERTURE [G1255] — Disco Hydro-Turbine Arcade</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,47 +13,58 @@
     <!-- HUD OVERLAY (Active during gameplay) -->
     <div id="hud" class="hud hidden">
       <div class="hud-top">
-        <div class="hud-card">
+        <div class="hud-card card-pink">
           <div class="hud-label">PHASE</div>
           <div id="hudPhase" class="hud-value">01 / 10</div>
-          <div id="hudPhaseName" class="hud-sub">SPILLWAY INTAKE</div>
+          <div id="hudPhaseName" class="hud-sub">BUBBLE INTAKE</div>
         </div>
 
-        <div class="hud-card hud-center-card">
+        <div class="hud-card hud-center-card card-cyan">
           <div class="hud-row">
             <div>
-              <div class="hud-label">BRIDGE SPANS</div>
-              <div id="hudSpans" class="hud-value">0 / 3</div>
+              <div class="hud-label">RAINBOW SPANS</div>
+              <div id="hudSpans" class="hud-value">0 / 2</div>
             </div>
             <div class="divider-v"></div>
             <div>
-              <div class="hud-label">HOLDING BUFFER</div>
+              <div class="hud-label">CRITTER POCKET</div>
               <div id="hudBuffer" class="hud-buffer-badge">EMPTY</div>
             </div>
             <div class="divider-v"></div>
             <div>
-              <div class="hud-label">ARC EXPOSURE</div>
+              <div class="hud-label">DISCO LAMP</div>
               <div class="meter-track">
                 <div id="hudLightBar" class="meter-fill light-fill"></div>
               </div>
             </div>
           </div>
+
           <div class="torque-row">
-            <span class="hud-label">BACKSPIN TORQUE:</span>
+            <span class="hud-label">SPIN TANTRUM:</span>
             <div class="meter-track torque-track">
               <div id="hudTorqueBar" class="meter-fill torque-fill"></div>
             </div>
-            <span id="hudTorqueStatus" class="torque-tag">NOMINAL</span>
+            <span id="hudTorqueStatus" class="torque-tag">CHILL</span>
           </div>
         </div>
 
-        <div class="hud-card hud-right">
-          <div class="hud-label">OUTPUT</div>
+        <div class="hud-card hud-right card-yellow">
+          <div class="hud-label">ZAP SCORE</div>
           <div id="hudScore" class="hud-value">0 MW</div>
+
+          <div class="sliders-mini">
+            <label title="Screen Brightness">
+              ☀️ <input type="range" id="brightnessSlider" min="60" max="140" value="100" />
+            </label>
+            <label title="Boing SFX Volume">
+              🔊 <input type="range" id="volumeSlider" min="0" max="100" value="80" />
+            </label>
+          </div>
+
           <div class="hud-actions">
             <button id="btnAudio" class="btn-mini" title="Toggle Synth Audio">SFX: ON</button>
             <button id="btnRestart" class="btn-mini" title="Restart Phase">RETRY</button>
-            <button id="btnMap" class="btn-mini" title="Phase Map">SECTORS</button>
+            <button id="btnMap" class="btn-mini" title="Phase Map">MAP</button>
           </div>
         </div>
       </div>
@@ -61,28 +72,28 @@
       <!-- BOTTOM CONTROLS & APERTURE TELEMETRY -->
       <div class="hud-bottom">
         <div class="aperture-console">
-          <button id="btnIrisClose" class="btn-iris" title="Close Shutter Blades (-)">−</button>
+          <button id="btnIrisClose" class="btn-iris btn-squish" title="Squish Shutter (-)">−</button>
           <div class="iris-readout">
-            <div class="hud-label">IRIS APERTURE (SCROLL / W-S / ↑-↓)</div>
+            <div class="hud-label">MAGIC IRIS LENS (SCROLL / W-S / ↑-↓)</div>
             <div class="iris-bar-wrap">
               <div id="hudApertureBar" class="iris-bar-fill"></div>
               <div id="hudFocusMarker" class="focus-sweetspot"></div>
             </div>
             <div class="iris-stats">
               <span id="hudFStop">f/4.0</span>
-              <span id="hudFocusState" class="focus-tag">DEFOCUSED</span>
+              <span id="hudFocusState" class="focus-tag">WOBBLY!</span>
             </div>
           </div>
-          <button id="btnIrisOpen" class="btn-iris" title="Open Shutter Blades (+)">+</button>
+          <button id="btnIrisOpen" class="btn-iris btn-squish" title="Stretch Shutter (+)">+</button>
         </div>
 
         <div class="action-console">
-          <button id="btnCapture" class="btn-capture">
-            <span class="cap-title">SHUTTER SNAP</span>
+          <button id="btnCapture" class="btn-capture btn-squish">
+            <span class="cap-title">📸 SNAP CRITTER!</span>
             <span class="cap-sub">[CLICK / SPACE]</span>
           </button>
-          <button id="btnPurge" class="btn-purge" title="Purge Held Polarity Block [R]">
-            PURGE [R]
+          <button id="btnPurge" class="btn-purge btn-squish" title="Yeet Held Critter [R]">
+            YEET [R]
           </button>
         </div>
       </div>
@@ -92,59 +103,59 @@
     <div id="loginScreen" class="modal-backdrop">
       <div class="terminal-panel login-panel">
         <div class="terminal-header">
-          <span class="badge-code">G1255 // HARD</span>
+          <span class="badge-code">G1255 // PARTY HARD</span>
           <span class="status-dot"></span>
-          <span class="terminal-sys">HYDRO-TURBINE OPTICAL CONTROL</span>
+          <span class="terminal-sys">TURBO-SILLY HYDRO GENERATOR</span>
         </div>
 
         <h1 class="game-title">DYNAMO <span>APERTURE</span></h1>
         <p class="game-tagline">
-          Navigate hydroelectric turbine pits by iris-focusing 12-blade flywheel shutters.
-          Capture sharp polarity silhouettes before arc-light fades and pair opposite charges
-          (<strong>+</strong> / <strong>−</strong>) into stable bridges against backspin torque spikes.
+          Focus your 12-blade disco lens on floating googly-eyed <strong>+</strong> &amp; <strong>−</strong> critters
+          before the spotlight naps! Snap sharp opposites together to build rainbow bridges while dodging
+          hilarious <strong>Backspin Tantrums</strong>.
         </p>
 
         <form id="loginForm" class="login-form">
           <div class="form-group">
-            <label for="operatorName">OPERATOR CALLSIGN</label>
+            <label for="operatorName">CHIEF TURBINE JOKER (NAME)</label>
             <input
               type="text"
               id="operatorName"
               maxlength="18"
-              placeholder="e.g., KAVIN-07"
+              placeholder="e.g., CAPTAIN SPARKY"
               required
               autocomplete="off"
             />
           </div>
 
           <div class="form-group">
-            <label for="turbineDivision">TURBINE PIT SECTOR</label>
+            <label for="turbineDivision">COLORFUL PIT ARENA</label>
             <select id="turbineDivision">
-              <option value="METTUR-DAM UNIT 4">METTUR-DAM UNIT 4</option>
-              <option value="KODAYAR PENSTOCK B">KODAYAR PENSTOCK B</option>
-              <option value="BHAVANI CORE SHAFT">BHAVANI CORE SHAFT</option>
-              <option value="KUNDAH DEEP TURBINE">KUNDAH DEEP TURBINE</option>
+              <option value="NEON BUBBLE DAM">NEON BUBBLE DAM</option>
+              <option value="MANGO VOLT PENSTOCK">MANGO VOLT PENSTOCK</option>
+              <option value="DISCO COIL CAVERN">DISCO COIL CAVERN</option>
+              <option value="TURBO SPLASH REACTOR">TURBO SPLASH REACTOR</option>
             </select>
           </div>
 
           <div class="login-buttons">
-            <button type="submit" class="btn-primary">INITIALIZE TURBINE RIG</button>
-            <button type="button" id="btnGuestLogin" class="btn-secondary">GUEST OVERRIDE</button>
+            <button type="submit" class="btn-primary btn-squish">🚀 LAUNCH DISCO TURBINE</button>
+            <button type="button" id="btnGuestLogin" class="btn-secondary btn-squish">🤡 SILLY GUEST</button>
           </div>
         </form>
 
         <div class="how-to-strip">
           <div class="how-item">
             <span class="how-num">01</span>
-            <span><strong>AIM</strong> reticle over drifting polarity blocks inside the pit.</span>
+            <span><strong>AIM</strong> your rainbow lens over wobbly charge critters.</span>
           </div>
           <div class="how-item">
             <span class="how-num">02</span>
-            <span><strong>IRIS-FOCUS</strong> (Mouse Wheel / W-S) until blur vanishes &amp; ring turns Emerald.</span>
+            <span><strong>FOCUS</strong> (Scroll / W-S) until the critter puts on cool sunglasses!</span>
           </div>
           <div class="how-item">
             <span class="how-num">03</span>
-            <span><strong>CAPTURE</strong> opposite polarities (<strong>+</strong> &amp; <strong>−</strong>) before light decays to weld a bridge!</span>
+            <span><strong>PAIR</strong> opposites (<strong>+</strong> &amp; <strong>−</strong>) — never pair twins or they go BOING!</span>
           </div>
         </div>
       </div>
@@ -155,21 +166,21 @@
       <div class="terminal-panel map-panel">
         <div class="map-header">
           <div>
-            <div class="terminal-sys">OPERATOR: <strong id="displayOperator">---</strong> // <span id="displayDivision">---</span></div>
-            <h2 class="panel-title">TURBINE PIT PHASES (10 SECTORS)</h2>
+            <div class="terminal-sys">JOKER: <strong id="displayOperator">---</strong> // <span id="displayDivision">---</span></div>
+            <h2 class="panel-title">10 RAINBOW TURBINE PHASES</h2>
           </div>
           <div class="map-summary">
             <div class="stat-pill">CLEARED: <strong id="statCleared">0/10</strong></div>
-            <div class="stat-pill">TOTAL OUTPUT: <strong id="statTotalScore">0 MW</strong></div>
-            <button id="btnLogout" class="btn-mini">SWITCH OPERATOR</button>
+            <div class="stat-pill">POWER: <strong id="statTotalScore">0 MW</strong></div>
+            <button id="btnLogout" class="btn-mini">CHANGE NAME</button>
           </div>
         </div>
 
         <div id="phaseGrid" class="phase-grid"></div>
 
         <div class="map-footer">
-          <span class="hint-text">Tip: High-focus captures (&gt;92% sharpness) resist Backspin Torque Spikes and award bonus Megawatts.</span>
-          <button id="btnUnlockAll" class="btn-mini">DEV: UNLOCK ALL 10 PHASES</button>
+          <span class="hint-text">Pro Tip: Snapping critters at &gt;92% sharpness makes extra-chonky bridges that laugh at Spin Tantrums!</span>
+          <button id="btnUnlockAll" class="btn-mini">🎉 UNLOCK ALL 10 PHASES</button>
         </div>
       </div>
     </div>
@@ -177,29 +188,29 @@
     <!-- SCREEN 3: PHASE COMPLETE / FAILURE MODAL -->
     <div id="resultScreen" class="modal-backdrop hidden">
       <div class="terminal-panel result-panel">
-        <div id="resultBadge" class="badge-code">SECTOR STABILIZED</div>
-        <h2 id="resultTitle" class="panel-title">PHASE 01 COMPLETE</h2>
-        <p id="resultDesc" class="result-desc">Bridge magnetic lock verified across turbine pit.</p>
+        <div id="resultBadge" class="badge-code">PARTY STABILIZED</div>
+        <h2 id="resultTitle" class="panel-title">PHASE 01 COMPLETE!</h2>
+        <p id="resultDesc" class="result-desc">Rainbow bridge welded! The turbine is dancing!</p>
 
         <div class="result-metrics">
           <div class="metric-box">
-            <span class="metric-lbl">AVG SHARPNESS</span>
+            <span class="metric-lbl">SHARPNESS</span>
             <span id="resSharpness" class="metric-val">96%</span>
           </div>
           <div class="metric-box">
-            <span class="metric-lbl">POWER GENERATED</span>
+            <span class="metric-lbl">ZAP POWER</span>
             <span id="resScore" class="metric-val">1,450 MW</span>
           </div>
           <div class="metric-box">
-            <span class="metric-lbl">RATING</span>
+            <span class="metric-lbl">TROPHY</span>
             <span id="resStars" class="metric-val stars">★★★</span>
           </div>
         </div>
 
         <div class="result-actions">
-          <button id="btnNextPhase" class="btn-primary">NEXT PHASE ▶</button>
-          <button id="btnRetryResult" class="btn-secondary">REPLAY PHASE</button>
-          <button id="btnBackToMap" class="btn-secondary">SECTOR MAP</button>
+          <button id="btnNextPhase" class="btn-primary btn-squish">NEXT PHASE ▶</button>
+          <button id="btnRetryResult" class="btn-secondary btn-squish">PLAY AGAIN</button>
+          <button id="btnBackToMap" class="btn-secondary btn-squish">PHASE MAP</button>
         </div>
       </div>
     </div>
