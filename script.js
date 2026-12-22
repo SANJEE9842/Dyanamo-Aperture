@@ -1400,6 +1400,9 @@
         purgeBuffer();
       }
     }
+    if (game.mode === 'PLAYING' && ['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'].includes(e.code)) {
+      e.preventDefault();
+    }
   });
 
   window.addEventListener('keyup', (e) => {
